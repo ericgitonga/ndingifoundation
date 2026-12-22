@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.17] - 2026-12-22
+
+### Kenya DPA 2019
+- Added mandatory 18+/parent-guardian attestation (`dpa_adult_confirm`, Kenya DPA s.33) on contact/scholarship inquiries and documented publication attachment and beneficiary media consent/retention lifecycle via `ndingi_get_data_retention_schedule()` (closes #39).
+
 ## [0.4.16] - 2026-12-22
 
 ### Security

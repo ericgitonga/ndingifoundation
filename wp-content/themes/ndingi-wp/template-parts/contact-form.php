@@ -52,8 +52,14 @@ $ndingi_sig            = function_exists( 'ndingi_contact_sign_token' )
 				I consent to the Archbishop Ndingi Mwana a'Nzeki Foundation processing my details in accordance with the Kenya Data Protection Act, 2019 solely to respond to this inquiry.
 			</label>
 		</div>
+		<div class="field field--checkbox" style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.875rem;margin-top:0.5rem;">
+			<input id="<?php echo esc_attr( $ndingi_form_uid . '-dpa-adult' ); ?>" type="checkbox" name="dpa_adult_confirm" value="1" required style="margin-top:0.25rem;" />
+			<label for="<?php echo esc_attr( $ndingi_form_uid . '-dpa-adult' ); ?>" style="font-weight:normal;color:var(--fg-80);line-height:1.4;">
+				I confirm I am 18 years or older, or a parent/legal guardian submitting on behalf of a minor (Kenya DPA 2019 s.33).
+			</label>
+		</div>
 		<p style="font-size:0.75rem;color:var(--fg-60);margin-top:0.25rem;line-height:1.3;">
-			We respect your privacy. Inquiries are stored securely and never disclosed to third parties without consent.
+			We respect your privacy. Please do not include sensitive child medical or identification records in this form. Non-beneficiary inquiries are retained up to 90 days post-resolution; publication attachments and beneficiary media are reviewed annually for consent currency.
 		</p>
 
 		<div class="contact-form__aux" aria-hidden="true">
@@ -69,6 +75,10 @@ $ndingi_sig            = function_exists( 'ndingi_contact_sign_token' )
 		<?php elseif ( 'consent_required' === $ndingi_contact_status ) : ?>
 			<p class="form-message form-message--error">
 				Please check the privacy consent box before sending your message.
+			</p>
+		<?php elseif ( 'adult_confirm_required' === $ndingi_contact_status ) : ?>
+			<p class="form-message form-message--error">
+				Please confirm you are 18+ or a parent/legal guardian before sending your message.
 			</p>
 		<?php elseif ( 'error' === $ndingi_contact_status ) : ?>
 			<p class="form-message form-message--error">
