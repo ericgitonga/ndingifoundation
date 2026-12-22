@@ -244,6 +244,12 @@ function ndingi_handle_contact_submission() {
 		exit;
 	}
 
+	// Kenya DPA 2019 Section 33 — Adult (18+) or parent/legal guardian attestation
+	if ( empty( $_POST['dpa_adult_confirm'] ) ) {
+		wp_safe_redirect( add_query_arg( 'ndingi_contact', 'adult_confirm_required', $redirect_to ) );
+		exit;
+	}
+
 	$name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 	$subject = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
@@ -285,3 +291,17 @@ function ndingi_handle_contact_submission() {
 }
 add_action( 'admin_post_ndingi_contact', 'ndingi_handle_contact_submission' );
 add_action( 'admin_post_nopriv_ndingi_contact', 'ndingi_handle_contact_submission' );
+
+/**
+ * Canonical Kenya DPA 2019 s.39 retention & beneficiary media governance schedule (NDF-DPA-01).
+ *
+ * @return array<string, string>
+ */
+function ndingi_get_data_retention_schedule(): array {
+	return array(
+		'contact_inquiries'        => '90 days after inquiry resolution (non-beneficiary inquiries)',
+		'scholarship_applications' => 'Reviewed annually; unsuccessful applications purged 12 months post-cycle',
+		'publication_attachments'  => 'Reviewed annually for consent currency; redacted within 14 days on withdrawal',
+		'beneficiary_media'        => 'Published strictly with documented adult or parent/guardian consent (DPA s.33)',
+	);
+}

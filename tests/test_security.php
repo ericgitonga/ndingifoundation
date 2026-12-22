@@ -100,6 +100,12 @@ $SECURITY_TESTS['test_contact_dpa_section_29_consent_enforcement'] = function ()
 
     $has_consent_valid = !empty($submission_with_consent['dpa_consent']);
     sec_assert($has_consent_valid, 'Provided dpa_consent must be truthy');
+
+    // Verify s.33 adult/guardian check & s.39 retention schedule governance (NDF-DPA-01)
+    $handler_src = (string) file_get_contents(__DIR__ . '/../wp-content/plugins/ndingi-wp-content/includes/contact-form-handler.php');
+    sec_assert(strpos($handler_src, "dpa_adult_confirm") !== false, 'Handler must enforce dpa_adult_confirm s.33 attestation');
+    $schedule = ndingi_get_data_retention_schedule();
+    sec_assert(isset($schedule['contact_inquiries'], $schedule['publication_attachments'], $schedule['beneficiary_media']), 'Retention schedule must document inquiries, attachments, and beneficiary media');
 };
 
 $SECURITY_TESTS['test_contact_time_trap_bounds'] = function (): void {
