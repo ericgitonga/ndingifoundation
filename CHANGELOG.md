@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.16] - 2026-12-22
+
+### Security
+- Added `.github/dependabot.yml` for weekly GitHub Actions CVE monitoring (closes #36).
+
 ## 0.4.15 — 2026-11-23
 
 Remediate Application Security findings from the 2026-11-23 Codex Adversarial Audit (#32):
